@@ -3,6 +3,20 @@
 # The following string is a separator used by the parser to trim away generated content
 # Please, please, please, keep this here!
 #--#--#--#--#--#
+- id: iris_2026_fe5a8ae6cee6ecf7346d
+  id_iris: 375807,
+  title: "Machine Learning-Based Vulnerability Detection in WebAssembly Using WASI Execution Traces"
+  authors:
+    - MatteoBordignon
+    - LuisAugustoDiasKnob
+    - RobertoDoriguzziCorin
+  abstract: >
+    WebAssembly (WASM) was introduced as a portable binary instruction format that enables near-native execution in web browsers. Today, it is increasingly used beyond the browser in server-side and edge environments, where it has been explored as a lightweight isolation mechanism for container-like workloads. In these deployments, modules interact with the host through the WebAssembly System Interface (WASI), a capability-based interface that restricts access to host resources. However, capability enforcement only constrains the resources available to a module, without determining whether the module uses those resources in a benign way. Vulnerabilities inside the module may therefore affect the sequence, arguments, or return values of otherwise legitimate WASI calls. This makes the host-module boundary a useful observation point for machine learning-based vulnerability detection. To evaluate this hypothesis, we compiled snippets from the NIST Juliet C/C++ test suite into benign and vulnerable variants, producing 91,650 WASI execution traces across 52 CWE categories. From these traces, we extracted behavioral features including call sequences, arguments, return values, and timing information. The resulting logs were transformed into complementary statistical, token-based, and sequential representations, which were used to train and evaluate three conventional classifiers and a stacked Mixture of Experts (MoE) architecture. Using the combined representation, the MoE model achieves an F1-score of 0.942, outperforming the evaluated frequency-based baseline under the same dataset construction and splitting strategy. The results indicate that WASI traces contain useful behavioral information for vulnerability detection, especially when temporal order and argument-level context are preserved.
+  destination: 202622ndinternationalconferenceonnetworkandservicemanagementcnsm
+  year: 2026
+  doi: 10.23919/cnsm71600.2026.11815080
+
+
 - id: iris_2026_ef42f67851780044e79e
   id_iris: 364967,
   title: "Sharpening Kubernetes Audit Logs with Context Awareness"
