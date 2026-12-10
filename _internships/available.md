@@ -37,6 +37,7 @@ This page lists the internship projects currently available in the Center for Cy
 <div class="column is-12 mt-2 mb-4" markdown="1">
 # Available Internships
 
+{::nomarkdown}
 {% assign todayDate = "now" | date: "%Y-%m-%d %H:%M" %}
 {%- if page.year -%}
     {%- assign internships = site.data.internships.projects | where_exp: "project", "project.year == page.year" | where_exp: "project", "project.applicationEnd < todayDate" -%}
@@ -50,6 +51,7 @@ This page lists the internship projects currently available in the Center for Cy
         *No open internships at the moment, but stay tuned! New projects are added regularly, so be sure to check back soon. In the meantime, see the [awards](#hall-of-fame) our students have won and explore our [recent projects](#recent-projects) to get an idea of past topics.*
     {%- endif -%}
 {%- endif %}
+{:/nomarkdown}
 
 </div>
 
