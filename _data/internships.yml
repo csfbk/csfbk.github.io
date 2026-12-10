@@ -3055,3 +3055,44 @@ projects:
         link: https://www.w3.org/TR/wasm-core/
       - text: 'M. Bordignon, L. A. D. Knob, R. Doriguzzi-Corin, "Machine Learning-Based Vulnerability Detection in WebAssembly Using WASI Execution Traces", CNSM 2026.'
         link: https://arxiv.org
+
+  - id: p-2026-aleph-2
+    title: "Context-Aware Key Management: From Formal Design to a Working Prototype"
+    published: '2026-12-10'
+    applicationEnd: 2027-02-10 23:59
+    year: 2026
+    description: |
+      Cryptographic protections are more likely to be bypassed than cracked. As per Kerckhoffs's principle, the problem of protecting data in applied cryptography often reduces to the problem of managing cryptographic keys securely. The term “key management” comprises all activities concerning the handling of keys and related information throughout their lifecycle, including their generation, use, revocation, and destruction. Key management is concretely operationalized through Key Management Systems (KMSs), which automate key management via dedicated software and hardware.
+
+      Traditional KMSs are available as cloud services (e.g., AWS KMS), as commercial products (e.g., HashiCorp Vault), or as open source projects (e.g., OpenBao). Although differences exist, these KMSs often present common shortcomings:
+      <ol>
+        <li>they usually lack a formal semantics upon which to model key management and express key management policies, making it difficult to show compliance with relevant standards (e.g., NIST SP 800-57);</li>
+        <li>the decision-making process of these KMSs for key management operations offers only limited support for context-based metadata, such as the trustworthiness of participants or the security of storage or key usage location, which often change in dynamic scenarios such as the Internet of Things and cloud native applications (for instance, should a device be allowed to use a key if its firmware is outdated, or if it is operating from an untrusted location?);</li>
+        <li>these KMSs typically couple policy evaluation with decision enforcement, resulting in less architectural flexibility to deploy, replace or scale the policy engine independently of the enforcement points.</li>
+      </ol>
+
+      The Center for Cybersecurity of FBK has been working on a proposal for an architectural design and formalization of a context-aware KMS addressing the aforementioned shortcomings. The proposal is currently theoretical and relies on state-transition systems, embracing a policy-as-code paradigm for expressing key management policies following a declarative approach. Hence, the main objectives of this project are to translate the proposed design and formalization into a concrete software implementation, either by developing a working prototype or an extension of OpenBao, and apply it to a relevant use case.
+
+      This project provides the opportunity to acquire the fundamentals of scientific research, collaborate with researchers, and explore cutting-edge and relevant research topics while allowing applicants to design, propose, and implement their own ideas. Depending on the results, this project may lead to a publishable outcome and a concrete contribution to the open source ecosystem.
+
+      <u>Besides the main objectives</u>, this project can be tailored to include one or more of the activities below depending on the applicant's interests and background:
+      <ol>
+        <li>revise and improve the architectural design and formalization; verify the security of the formalization with formal tools such as Tamarin, Rocq, or GROOVE;</li>
+        <li>investigate how the context-aware KMS can support the creation and maintenance of Cryptography Bill of Materials (CBOMs) under the CycloneDX standard;</li>
+        <li>study how Large Language Models (LLMs) may be employed to automatically extract key management rules from human-written policies and translate them into the proposed formalization.</li>
+      </ol>
+    type: IT
+    level:
+      - BSc
+      - MSc
+    unit:
+      - ALEPH
+    supervisor:
+      - StefanoBerlato
+    prerequisites:
+      - Background in computer science or cryptography.
+      - Programming experience in Rust or Go.
+      - Familiarity with security protocols or formal methods is a plus.
+    topics:
+      - Applied Cryptography
+      - Key Management
