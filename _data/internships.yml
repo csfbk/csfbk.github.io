@@ -3161,3 +3161,51 @@ projects:
       - Programming experience in Rust or Go.
       - Familiarity with encryption primitives beyond symmetric/asymmetric basics is a plus.
     timeFrame: From March 2027 onward (typically 6 months, extendible to 9 months)
+
+  - id: p-2026-cs-008
+    title: Hybrid CAC Scheme for Efficient Operations on Dynamic Policies
+    published: '2026-12-14'
+    applicationEnd: 2027-02-12 23:59
+    year: 2026
+    description: |-
+      Cryptographic Access Control (CAC) is the practice of enforcing Access Control (AC) policies through cryptography: data are encrypted with symmetric Data Encryption Keys (DEKs), which are then selectively shared with authorized users via asymmetric Key Encryption Keys (KEKs).
+      While CAC allows organizations to protect data from threats such as malicious insiders and honest-but-curious Cloud providers, it incurs significant performance overhead when enforcing dynamic AC policies. This happens because, under the Zero Trust security model employed by most CAC schemes, users who already hold a decryption DEK are able to cache it and continue using it even after a policy change revokes their access. To prevent this, data has to be re-encrypted with a different DEK, and the DEK itself re-distributed to all other users who can still access the data.
+      In their article, Garrison et al. [1] present a scheme of a Role-Based Access Control (RBAC) model based on cryptography, by combining symmetric and asymmetric cryptographic primitives. In an RBAC model, users are assigned to roles, and each role holds a set of permissions that determine what actions can be taken on specific data. Garrison et al. [1] show that their CAC implementation is efficient only for policies where the number of users, roles and permissions increase monotonically (i.e., users, roles and data are only ever created or assigned). They also determine that, for more realistic scenarios - where the AC implementation needs to support revocations and the deletion of entities - it incurs prohibitive costs.
+      To address the limitations in performance caused by the fixed Zero Trust security model, the FBK Center for Cybersecurity proposed an extension of the scheme presented in [1] that combines enforcement mechanisms from both CAC and traditional AC [2]. When using the extended scheme, administrators can encode trust assumptions (about users, roles and data) which the extended scheme can leverage to decide whether some data can be protected with traditional AC (e.g., because it is not confidential) instead of with CAC. The extended scheme can also reason on trust assumptions to determine whether some cryptographic computations can be avoided. This could happen, for example, in a scenario in which promoting an employee would require revoking the employee from his previous role, in order to subsequently assign it to the new role: this may potentially require many data re-encryptions and the re-distribution of all DEKs the employee had access to. In the extended scheme, an administrator can decide to encode the following trust assumption: "roles changes following an employee promotion do not require data re-encryptions or re-distribution of DEKs". Then, after an employee promotion, the extended scheme would know not to perform re-encryption and re-distribution.
+      An implementation of the extended scheme already exists, relying on Prolog to implement the reasoning on the trust assumptions. The main objective of this project is to implement and validate the extended CAC scheme in the new version of CryptoAC, a framework for CAC - written in the more performant and secure Rust programming language - that is currently under development at the FBK Center for Cybersecurity.
+
+      <h5>Further information</h5>
+      Besides the main objective, this project can be tailored to include one or more of the activities below depending on the applicant's interests and background:
+      <ul>
+      <li>
+      explore technologies (e.g. Datalog, Rego, or Cedar) that might improve the performance of the parts of the extended scheme that reason on the trust assumptions, benchmarking them against the one realized in Rust.
+      </li>
+      <li>
+      investigate unexplored properties of the extended scheme with the goal of determining if, given a set of well-chosen trust assumptions, the number of computations can be further reduced.
+      </li>
+      </ul>
+    type: IT
+    level:
+      - BSc
+    unit:
+      - ALEPH
+      - ST
+    supervisor:
+      - MatteoSantAnaCasarotto
+      - StefanoBerlato
+    objectives:
+      - implement and validate the extended CAC scheme in the new version of CryptoAC, a framework for CAC - written in the more performant and secure Rust programming language - that is currently under development at the FBK Center for Cybersecurity.
+    topics:
+      - Access Control
+      - Applied Cryptography
+      - Rust
+    prerequisites:
+      - familiarity with the Rust programming language (e.g., Advanced Programming Course - UniTN);
+      - fundamental concepts of cybersecurity (e.g., Intro2CNS - UniTN).
+    references:
+      - text: '[1] W. C. Garrison, A. Shull, S. Myers and A. J. Lee, "On the Practicality of Cryptographically Enforcing Dynamic Access Control Policies in the Cloud," 2016 IEEE Symposium on Security and Privacy (SP), San Jose, CA, USA, 2016, pp. 819-838'
+        link: https://doi.org/10.1109/SP.2016.54
+      - text: '[2] Simone Brunello, Stefano Berlato, Roberto Carbone, Adam J. Lee, Silvio Ranise. Relying on Trust to Balance Protection and Performance, in Cryptographic Access Control in 30th ACM Symposium on Access Control Models and Technologies (SACMAT 2025)'
+        link: https://doi.org/10.1145/3734436.3734452
+    timeFrame: From February 2027 onward (typically 4/6 months, extendible to 9 months)
+    notes: MSc students may apply for this project, but need to propose additional objectives to meet their degree CFU criteria.
